@@ -45,19 +45,54 @@ CASE_START = "2025-01-01"
 log = logging.getLogger("trend")
 
 
+# Entry filters for cutting false starts. Thresholds are fixed in advance, not tuned.
+ER_MIN = 0.30          # efficiency ratio: net 3-month move / total daily movement
+RANK_MIN = 0.90        # 3-month return in the top 10% of all funds that day
+MAX_STRETCH = 0.15     # skip if already > 15% above the 50-day average (blow-off risk)
+CONFIRM_DAYS = 5       # breakout must still hold 5 days later
+FILTERS = {
+    "smooth": "trend is smooth: efficiency ratio > %.2f" % ER_MIN,
+    "relative": "3-month return in the top %d%% of funds" % round((1 - RANK_MIN) * 100),
+    "regime": "world market (VWRL) above its 200-day average",
+    "aligned": "50-day avg above a rising 200-day avg",
+    "confirm": "breakout still holding %d days later" % CONFIRM_DAYS,
+    "not_stretched": "not > %d%% above the 50-day avg" % round(MAX_STRETCH * 100),
+}
+
+
 def indicators(p: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    sma_long = p.rolling(SMA_LONG, min_periods=SMA_LONG).mean()
+    path = p.diff().abs().rolling(63).sum()
     return {
-        "sma_long": p.rolling(SMA_LONG, min_periods=SMA_LONG).mean(),
+        "sma_long": sma_long,
         "sma_exit": p.rolling(SMA_EXIT, min_periods=SMA_EXIT).mean(),
         "high": p.rolling(ENTRY_HIGH_DAYS, min_periods=ENTRY_HIGH_DAYS).max(),
         "r63": p / p.shift(63) - 1,
         "atr": p.diff().abs().rolling(ATR_DAYS).mean(),
+        "er": (p - p.shift(63)).abs() / path,
+        "sma_long_rising": sma_long > sma_long.shift(20),
     }
 
 
-def entry_signal(p: pd.DataFrame, ind: dict) -> pd.DataFrame:
+def entry_signal(p: pd.DataFrame, ind: dict, filters: tuple[str, ...] = ()) -> pd.DataFrame:
     live = p.notna() & (p.diff() != 0).rolling(63).mean().gt(1 - m.STALE_FRAC)
-    return (p >= ind["high"]) & (p > ind["sma_long"]) & (ind["r63"] > ENTRY_R63) & live
+    base = (p >= ind["high"]) & (p > ind["sma_long"]) & (ind["r63"] > ENTRY_R63) & live
+    sig = base
+    if "smooth" in filters:
+        sig &= ind["er"] > ER_MIN
+    if "relative" in filters:
+        sig &= ind["r63"].rank(axis=1, pct=True) >= RANK_MIN
+    if "regime" in filters:
+        w = p[m.BENCHMARK]
+        sig &= (w > w.rolling(SMA_LONG).mean()).to_numpy()[:, None]
+    if "aligned" in filters:
+        sig &= (ind["sma_exit"] > ind["sma_long"]) & ind["sma_long_rising"]
+    if "not_stretched" in filters:
+        sig &= p < ind["sma_exit"] * (1 + MAX_STRETCH)
+    if "confirm" in filters:
+        # signalled CONFIRM_DAYS ago, and price hasn't fallen back since
+        sig = sig.shift(CONFIRM_DAYS, fill_value=False) & (p >= p.shift(CONFIRM_DAYS)) & live
+    return sig
 
 
 def should_exit(rule: str, price: float, peak: float, sma: float, atr: float) -> bool:
