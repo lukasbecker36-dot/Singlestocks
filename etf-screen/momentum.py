@@ -42,7 +42,11 @@ MAX_CORR = 0.85
 CORR_DAYS = 252
 MIN_HISTORY_M = 13
 STALE_FRAC = 0.30          # > 30% unchanged days in the last 3 months = not really trading
-MAX_DAILY_MOVE = 0.20      # |daily return| above this is a Yahoo data error (unit/currency switch)
+MAX_DAILY_MOVE = 0.25      # one-way |daily return| above this is a Yahoo data error
+SPIKE_MOVE = 0.08          # a move this big that reverses within SPIKE_DAYS is an error
+SPIKE_DAYS = 3
+PEER_CORR = 0.90           # funds this correlated track the same thing
+PEER_GAP = 0.08            # daily return this far from peers = data error
 COST_PER_SIDE = 0.002      # 0.2% spread/slippage per buy or sell
 CASH_TICKERS = ("CSH2", "ERNS")  # GBP overnight fund, then GBP ultrashort before it existed
 BENCHMARK = "VWRL"
@@ -89,12 +93,47 @@ def clean_prices(close: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     """Rebuild each fund as a return index with impossible daily moves zeroed.
 
     Yahoo's LSE histories sometimes switch between pence, pounds and dollars mid-series,
-    which shows up as a one-day jump (0.01x, 0.6x, 1.3x, 100x...). Unleveraged ETFs don't
-    move > 20% in a day, so those returns are treated as errors. Returns the cleaned
-    index and the count of repaired days per fund.
+    which shows up as a one-day jump (0.01x, 0.6x, 1.3x, 100x...). Rules:
+      - spike: a move > SPIKE_MOVE that the price undoes within SPIKE_DAYS days
+        (back within 3% of where it started) is an error, whatever its size;
+      - level shift: a one-way move > MAX_DAILY_MOVE is an error. Real ETF crashes
+        (e.g. silver, Feb 2026: -13% to -21% a day) stay below this;
+      - peer check: a fund whose day's return differs by > PEER_GAP from every one of
+        the funds tracking the same thing (corr > PEER_CORR) is an error. This catches
+        smaller unit switches, e.g. one Korea fund +13.6% while the others were flat.
+        Conversely, a move matched by any peer is real and overrides the first two
+        rules (silver really did whipsaw 10-20% a day in early 2026).
+    Returns the cleaned index and the count of repaired days per fund.
     """
     r = close.pct_change(fill_method=None)
+    p = close.ffill()
+
+    # Peers: funds tracking the same thing. Returns are clipped for the correlation so
+    # the bad days themselves can't hide a peer.
+    recent = r.iloc[-750:]
+    live = recent.columns[recent.notna().sum() > 250]
+    corr = pd.DataFrame(np.corrcoef(recent[live].fillna(0).clip(-0.04, 0.04).T.values),
+                        index=live, columns=live)
+    confirmed = pd.DataFrame(False, index=r.index, columns=r.columns)  # a peer did the same
+    peer_bad = confirmed.copy()
+    for f in live:
+        peers = corr[f].drop(f)
+        peers = peers[peers > PEER_CORR].nlargest(5).index
+        if len(peers) == 0:
+            continue
+        # Close to ANY peer = a real move (one look-alike is enough to confirm);
+        # far from EVERY peer = error (needs two peers trading that day to call it)
+        nearest = r[peers].sub(r[f], axis=0).abs().min(axis=1)
+        confirmed[f] = nearest <= PEER_GAP
+        enough = r[peers].notna().sum(axis=1) >= 2
+        peer_bad[f] = (nearest > PEER_GAP) & enough
+
     bad = r.abs() > MAX_DAILY_MOVE
+    for k in range(1, SPIKE_DAYS + 1):
+        undone = (r.abs() > SPIKE_MOVE) & ((p.shift(-k) / p.shift(1) - 1).abs() < 0.03)
+        for j in range(k + 1):
+            bad |= undone.shift(j, fill_value=False)
+    bad = (bad & ~confirmed) | peer_bad
     r = r.mask(bad, 0.0)
     idx = (1 + r.fillna(0)).cumprod().where(close.notna())
     return idx, bad.sum()
