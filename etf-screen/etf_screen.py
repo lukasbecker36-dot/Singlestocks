@@ -257,7 +257,7 @@ def build_results(universe: pd.DataFrame, close: pd.DataFrame,
 # --------------------------------------------------------------------------- #
 # 5. Output
 # --------------------------------------------------------------------------- #
-UNRANKABLE = "unit error|suspicious"   # notes that exclude a row from the top tables
+UNRANKABLE = "unit error|suspicious|stale"   # notes that exclude a row from the top tables
 
 
 def print_top(df: pd.DataFrame, col: str, label: str, n: int = 20) -> None:
@@ -313,8 +313,8 @@ def main() -> int:
 
     bad = results[results["notes"].fillna("").str.contains(UNRANKABLE)]
     if not bad.empty:
-        print("\nExcluded from the tables above (likely unit errors - still in results.csv):")
-        print(bad[["ticker", "name", "ret_1w_pct", "ret_1m_pct"]].to_string(index=False))
+        print("\nExcluded from the tables above (likely unit errors or stale prices - still in results.csv):")
+        print(bad[["ticker", "name", "last_close_date", "ret_1w_pct", "ret_1m_pct"]].to_string(index=False))
 
     failed = results[results["last_close_date"].isna()]
     flagged = results[results["notes"].ne("") & results["last_close_date"].notna()]

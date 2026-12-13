@@ -11,7 +11,6 @@ AINF,iShares AI Infrastructure UCITS ETF
 ALAG,Amundi Msci EM Latin America UCITS ETF
 ALLG,Xtrackers FTSE All-World UCITS ETF
 AMAP,Saturna Al-Kawthar Global Focused Equity UCITS ETF
-ANRJ,Amundi Global Hydrogen UCITS ETF
 AQWG,Global X Clean Water UCITS ETF
 ARAW,abrdn Future Raw Materials UCITS ETF
 ARCG,ARK Genomic Revolution UCITS ETF
@@ -63,7 +62,6 @@ CHIP,KraneShares ICBCUBS S&P China 500 UCITS ETF
 CHNX,Invesco ChiNext 50 UCITS ETF
 CHRG,WisdomTree Battery Solutions UCITS ETF
 CIRC,Rize Circular Economy Enablers UCITS ETF
-CLIM,Amundi Global Aggregate Green Bond UCITS ETF
 CLMP,Guinness Sustainable Energy UCITS ETF
 CLMT,Amundi S&P 500 Climate Paris Aligned UCITS ETF
 CLO6,Global X Cloud Computing UCITS ETF
@@ -126,6 +124,7 @@ DPAG,L&G Digital Payments UCITS ETF
 DPGC,Global Core Equity UCITS ETF
 DPGT,Global Targeted Value UCITS ETF
 DPYG,iShares Developed Markets Property Yield UCITS ETF
+DR4M,Defiance Memory UCITS ETF
 DRDR,iShares Healthcare Innovation UCITS ETF
 DRGG,L&G China CNY Bond UCITS ETF
 DRVG,Global X Autonomous & Electric Vehicles UCITS ETF
@@ -239,13 +238,13 @@ GBDV,SS SPDR S&P Global Dividend Aristocrats UCITS ETF
 GBP5,L&G GBP Corporate Bond 0-5 Year Screened UCITS ETF
 GBPC,L&G GBP Corporate Bond Screened UCITS ETF
 GBPG,Goldman Sachs Access UK Gilts 1-10 Years UCITS ETF
+GBPO,UBS GBP Overnight Rate SF UCITS ETF
 GBSP,WisdomTree Physical Gold - GBP Daily Hedged
 GCAR,iShares Electric Vehicles & Driving Technology UCITS ETF
 GCEX,Invesco Global Clean Energy UCITS ETF
 GCLX,Invesco Global Clean Energy UCITS ETF
 GDGB,VanEck Gold Miners UCITS ETF
 GEDM,iShares MSCI EM IMI Screened UCITS ETF
-GEND,Amundi Global Gender Equality UCITS ETF
 GFGB,VanEck Global Fallen Angel High Yield Bond UCITS ETF
 GGRB,WisdomTree Global Quality Dividend Growth UCITS ETF
 GGRG,WisdomTree Global Quality Dividend Growth UCITS ETF
@@ -272,9 +271,12 @@ GLTS,SS SPDR Bloomberg 1-5 Year Gilt UCITS ETF
 GLTY,SS SPDR Bloomberg UK Gilt UCITS ETF
 GNOG,Global X Genomics & Biotechnology UCITS ETF
 GOGB,VanEck Morningstar Global Wide Moat UCITS ETF
+GONS,Invesco GBP Overnight Return Swap UCITS ETF
 GPSA,iShares MSCI USA Screened UCITS ETF
 GR8,Making Europe Great Again UCITS ETF ACC
+GREN,Goldman Sachs Global Green Bond UCITS ETF
 GSPX,iShares Core S&P 500 UCITS ETF
+GT15,Invesco UK Gilt 15+ Year UCITS ETF/Ireland
 GXLC,SS SPDR S&P US Communication Services Select Sector UCITS ETF
 GXLK,SS SPDR S&P US TECHNOLOGY SELECT SECTOR UCITS ETF
 H50A,HSBC EURO STOXX 50 UCITS ETF
@@ -393,7 +395,6 @@ INTL,WisdomTree Artificial Intelligence UCITS ETF
 INXG,iShares GBP Index-Linked Gilts UCITS ETF
 IPRP,iShares European Property Yield UCITS ETF
 IPRV,iShares Listed Private Equity UCITS ETF
-IQCY,Amundi MSCI Smart Cities UCITS ETF
 IQSS,Invesco Global Active ESG Equity UCITS ETF
 IS15,iShares GBP Corp Bond 0-5yr UCITS ETF
 ISF,iShares plc - iShares Core FTSE 100 UCITS ETF
@@ -432,6 +433,7 @@ IWVG,iShares Edge MSCI World Value Factor UCITS ETF
 J13E,JPMorgan BetaBuilders EUR Govt Bond 1-3 yr UCITS ETF
 J15R,JPMorgan EUR 1-5 yr IG Corporate Bond Active UCITS ETF
 JEDG,Vaneck Space Innovators UCITS ETF
+JEEP,JPMorgan Europe Equity Premium Income Active UCITS ETF
 JEGP,JPMorgan Global Equity Premium Income Active UCITS ETF
 JEIP,JPMorgan US Equity Premium Income Active UCITS ETF
 JEQP,JPMorgan Nasdaq Equity Premium Income Active UCITS ETF
@@ -498,13 +500,13 @@ MOGB,VanEck Morningstar US ESG Wide Moat UCITS ETF
 MSCW,Amundi Core MSCI World Swap UCITS ETF
 MSED,Amundi Core EURO STOXX 50 UCITS ETF
 MSEX,Amundi EURO STOXX 50 II UCITS ETF
-MSRG,Amundi MSCI Emerging Markets SRI Climate Paris Aligned ETF
 MTIX,Amundi Euro Government Inflation-Linked Bond UCITS ETF
 MTXX,Amundi Core Euro Government Bond UCITS ETF
 MVEA,iShares Edge MSCI USA Minimum Volatility Advanced UCITS ETF
 MVEW,iShares Edge MSCI World Minimum Volatility Advanced UCITS ETF
 MVUS,iShares Edge S&P 500 Minimum Volatility UCITS ETF
 MWEP,Invesco MSCI World Equal Weight UCITS ETF
+MWIX,Invesco MSCI ACWI Islamic M-Series UCITS ETF
 MWOZ,Amundi Prime Global UCITS ETF
 MWRL,Amundi Core MSCI World UCITS ETF
 MXEU,Invesco MSCI Europe UCITS ETF
@@ -543,6 +545,7 @@ PSRM,Invesco RAFI Emerging Markets Fundamental Value UCITS ETF
 PSRW,Invesco RAFI All-World Fundamental Value UCITS ETF
 QGRP,WisdomTree US Quality Growth UCITS ETF
 QNTG,VanEck Quantum Computing UCITS ETF
+QQIS,Invesco Nasdaq-100 Income Advantage UCITS ETF
 QQQA,UBS Nasdaq-100 UCITS ETF
 QUID,PIMCO Sterling Short Maturity UCITS ETF
 QWTM,WisdomTree Quantum Computing UCITS ETF
@@ -571,6 +574,7 @@ SAUS,iShares MSCI Australia UCITS ETF
 SBEG,UBS BBG USD EM Sovereign UCITS ETF
 SBEM,UBS BBG USD EM Sovereign UCITS ETF
 SBUY,Invesco Global Buyback Achievers UCITS ETF
+SCMD,State Street SPDR Commodity UCITS ETF
 SDEU,iShares Germany Govt Bond UCITS ETF
 SDG3,Xtrackers MSCI Global SDG 3 Good Health UCITS ETF
 SDG6,Xtrackers MSCI Global Clean Water & Sanitation UCITS ETF
@@ -626,7 +630,6 @@ SPX5,SS SPDR S&P 500 UCITS ETF
 SPXJ,iShares III plc - iShares MSCI Pacific ex-Japan UCITS ETF
 SPXL,SS SPDR S&P 500 UCITS ETF
 SPXP,Invesco S&P 500 UCITS ETF
-SRHE,Amundi MSCI EMU SRI Climate Paris Aligned ETF
 SRIU,UBS MSCI USA Socially Responsible UCITS ETF
 SRIW,UBS MSCI World Socially Responsible UCITS ETF
 SRSA,iShares MSCI South Africa UCITS ETF
@@ -752,6 +755,7 @@ VNRG,Vanguard FTSE North America UCITS ETF
 VNRT,Vanguard FTSE North America UCITS ETF
 VPNG,Global X Data Center REITs & Digital Infrastructure UCITS ETF
 VSCA,Vanguard USD Corporate 1-3 Year Bond UCITS ETF
+VSML,Vanguard FTSE Global Small-Cap UCITS ETF
 VUAG,Vanguard S&P 500 UCITS ETF
 VUCP,Vanguard USD Corporate Bond UCITS ETF
 VUKE,Vanguard FTSE 100 UCITS ETF
@@ -762,12 +766,14 @@ VUTA,Vanguard USD Treasury Bond UCITS ETF
 VUTY,Vanguard USD Treasury Bond UCITS ETF
 VWRL,Vanguard FTSE All-World UCITS ETF
 VWRP,Vanguard FTSE All-World UCITS ETF
+VXUS,Vanguard FTSE All-World Ex-US UCITS ETF
 WATL,Amundi MSCI Water UCITS ETF
 WBIO,Wisdomtree Biorevolution UCITS ETF
 WCOB,Wisdomtree Enhanced Commodity UCITS ETF
 WCOG,Wisdomtree Enhanced Commodity UCITS ETF
 WCOM,Wisdomtree Enhanced Commodity UCITS ETF
 WDEP,WisdomTree Europe Defence UCITS ETF
+WEEK,Weekly World Equity Income UCITS ETF
 WELP,HARBOR HEALTH CARE UCITS ETF
 WEXU,Amundi MSCI World Ex USA UCITS ETF
 WGEC,WisdomTree Global Efficient Core UCITS ETF
@@ -796,7 +802,6 @@ X7PP,Invesco STOXX Europe 600 Optimised Banks UCITS ETF
 XAIX,Xtrackers Artificial Intelligence & Big Data UCITS ETF
 XASX,Xtrackers MSCI UK ESG UCITS ETF
 XAUS,Xtrackers S&P ASX 200 UCITS ETF
-XCO2,Amundi Global Aggregate Proceeds Bond 1-10Y
 XCX5,Xtrackers MSCI India Swap UCITS ETF
 XCX6,Xtrackers MSCI China UCITS ETF
 XD3E,Xtrackers Euro Stoxx Quality Dividend UCITS ETF
